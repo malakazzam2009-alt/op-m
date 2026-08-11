@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Career Paths · SkillPath</title>
+<meta name="description" content="Tech career paths matched to your skill profile, with required skills and courses." />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header class="site-header" id="app-header"></header>
+<main class="section-sm"><div class="container">
+  <h1 style="font-size:2rem" data-i18n="careers_title"></h1>
+  <p class="muted" data-i18n="careers_sub"></p>
+  <div id="root"></div>
+</div></main>
+<footer class="site-footer" id="app-footer"></footer>
+<script src="js/app.js"></script>
+<script src="js/courses.js"></script>
+<script src="js/careers.js"></script>
+<script src="js/engine.js"></script>
+<script>
+renderShell("careers.html");
+const r = loadResult();
+const list = recommendCareers(r);
+document.getElementById("root").innerHTML = `
+  <div class="notice" style="margin-top:18px;background:transparent;border-color:var(--border);color:var(--muted)">${t("job_note")}</div>
+  ${!r ? `<p class="muted">${t("no_results_d")} <a href="assessment.html">${t("cta_start")}</a></p>` : ""}
+  <div class="grid grid-2" style="margin-top:14px">
+  ${list.map((c) => `<div class="card card-hover">
+    ${c.match != null ? `<span class="tag">${t("match")}: ${c.match}%</span>` : ""}
+    <h3>${tx(c.title)}</h3>
+    <p class="muted">${tx(c.description)}</p>
+    <strong style="font-size:.92rem">${t("required_skills")}</strong>
+    <div class="tag-row">${c.requiredSkills.map((s) => `<span class="tag">${s}</span>`).join("")}</div>
+    <strong style="font-size:.92rem;display:block;margin-top:12px">${t("related_courses")}</strong>
+    <ul class="list-check">${c.recommendedCourses.map((id) => {
+      const co = getCourse(id);
+      return co ? `<li><a href="course.html?id=${co.id}">${tx(co.title)}</a> <span class="muted">· ${co.platform}</span></li>` : "";
+    }).join("")}</ul>
+    <strong style="font-size:.92rem">${t("next_steps")}</strong>
+    <p class="muted">${tx(c.nextSteps)}</p>
+  </div>`).join("")}</div>`;
+</script>
+</body></html>

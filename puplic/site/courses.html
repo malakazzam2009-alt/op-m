@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Free Courses · SkillPath</title>
+<meta name="description" content="Real free courses from trusted platforms, matched to your skill profile." />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header class="site-header" id="app-header"></header>
+<main class="section-sm"><div class="container">
+  <h1 style="font-size:2rem" data-i18n="courses_title"></h1>
+  <p class="muted" data-i18n="courses_sub"></p>
+  <div id="root"></div>
+</div></main>
+<footer class="site-footer" id="app-footer"></footer>
+<script src="js/app.js"></script>
+<script src="js/courses.js"></script>
+<script src="js/careers.js"></script>
+<script src="js/engine.js"></script>
+<script>
+renderShell("courses.html");
+const r = loadResult();
+const done = loadQuizResults();
+function card(c) {
+  return `<div class="card card-hover">
+    <span class="tag free">${t("platform")}: ${c.platform}</span>
+    <h3>${tx(c.title)}</h3>
+    <p class="muted">${tx(c.description)}</p>
+    <div class="tag-row"><span class="tag">${tx(c.category)}</span><span class="tag">${c.level}</span>
+      ${done[c.id] ? `<span class="tag free">${t("completed")} ${done[c.id].percent}%</span>` : ""}</div>
+    <div class="btn-row"><a class="btn btn-ghost btn-block" href="course.html?id=${c.id}">${t("view_details")}</a></div>
+  </div>`;
+}
+const rec = r ? recommendCourses(r, 3) : [];
+document.getElementById("root").innerHTML =
+  (rec.length ? `<h2 style="margin-top:26px">${t("for_you")}</h2>
+    <div class="grid grid-3" style="margin-top:14px">${rec.map(card).join("")}</div>` : "") +
+  `<h2 style="margin-top:34px">${t("all_courses")}</h2>
+   <p class="muted">${t("free_note")}</p>
+   <div class="grid grid-3" style="margin-top:14px">${COURSES.map(card).join("")}</div>`;
+</script>
+</body></html>

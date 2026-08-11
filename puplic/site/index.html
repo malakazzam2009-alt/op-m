@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SkillPath — Discover your skills and tech career path</title>
+<meta name="description" content="Free assessment that measures your thinking, work and technical skills, then recommends tech fields, free courses and career paths." />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header class="site-header" id="app-header"></header>
+
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="pill" data-i18n="hero_pill"></span>
+        <h1 data-i18n="hero_title"></h1>
+        <p class="lead" data-i18n="hero_sub"></p>
+        <div class="btn-row">
+          <a class="btn btn-primary btn-lg" href="assessment.html" data-i18n="cta_start"></a>
+          <a class="btn btn-ghost btn-lg" href="courses.html" data-i18n="cta_courses"></a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <strong id="art-title"></strong>
+        <div id="art-bars"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container">
+      <h2 data-i18n="feat_title"></h2>
+      <div class="grid grid-3" style="margin-top:18px">
+        <div class="card card-hover"><h3 data-i18n="f1_t"></h3><p class="muted" data-i18n="f1_d"></p></div>
+        <div class="card card-hover"><h3 data-i18n="f2_t"></h3><p class="muted" data-i18n="f2_d"></p></div>
+        <div class="card card-hover"><h3 data-i18n="f3_t"></h3><p class="muted" data-i18n="f3_d"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 data-i18n="how_title"></h2>
+      <div class="grid grid-2" style="margin-top:18px">
+        <div class="card"><div class="step-num">1</div><h3 data-i18n="s1_t"></h3><p class="muted" data-i18n="s1_d"></p></div>
+        <div class="card"><div class="step-num">2</div><h3 data-i18n="s2_t"></h3><p class="muted" data-i18n="s2_d"></p></div>
+        <div class="card"><div class="step-num">3</div><h3 data-i18n="s3_t"></h3><p class="muted" data-i18n="s3_d"></p></div>
+        <div class="card"><div class="step-num">4</div><h3 data-i18n="s4_t"></h3><p class="muted" data-i18n="s4_d"></p></div>
+      </div>
+      <div class="center" style="margin-top:34px">
+        <a class="btn btn-primary btn-lg" href="assessment.html" data-i18n="cta_start"></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="app-footer"></footer>
+
+<script src="js/app.js"></script>
+<script>
+  renderShell("index.html");
+  const demo = [
+    [{ en: "Problem Solving", ar: "حل المشكلات" }, 88],
+    [{ en: "Logical Thinking", ar: "التفكير المنطقي" }, 84],
+    [{ en: "Learning Ability", ar: "القدرة على التعلّم" }, 80],
+    [{ en: "Technology Awareness", ar: "الوعي التقني" }, 48],
+  ];
+  document.getElementById("art-title").textContent = t("skill_profile");
+  document.getElementById("art-bars").innerHTML = demo.map(([n, v]) =>
+    `<div class="skill-row"><div class="label"><span>${tx(n)}</span><span>${v}%</span></div>
+     <div class="meter${v < 65 ? " low" : ""}"><i style="width:${v}%"></i></div></div>`).join("");
+</script>
+</body>
+</html>

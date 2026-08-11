@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Support · SkillPath</title>
+<meta name="description" content="Contact the SkillPath team about a problem or an idea." />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header class="site-header" id="app-header"></header>
+<main class="section-sm"><div class="container quiz-shell">
+  <h1 style="font-size:2rem" data-i18n="support_title"></h1>
+  <p class="muted" data-i18n="support_sub"></p>
+  <div class="card" style="margin-top:18px">
+    <div id="ok" class="notice" style="display:none"></div>
+    <form id="form">
+      <div class="field"><label id="l1"></label><input id="name" required /></div>
+      <div class="field"><label id="l2"></label><input id="email" type="email" required /></div>
+      <div class="field"><label id="l3"></label><textarea id="msg" rows="5" required></textarea></div>
+      <button class="btn btn-primary btn-block" type="submit" id="send"></button>
+    </form>
+  </div>
+</div></main>
+<footer class="site-footer" id="app-footer"></footer>
+<script src="js/app.js"></script>
+<script>
+renderShell("support.html");
+l1.textContent = t("name"); l2.textContent = t("email"); l3.textContent = t("message"); send.textContent = t("send");
+document.getElementById("form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const box = document.getElementById("ok");
+  box.textContent = t("sent"); box.style.display = "block";
+  e.target.reset();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+</script>
+</body></html>

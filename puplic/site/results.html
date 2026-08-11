@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Your Skill Profile · SkillPath</title>
+<meta name="description" content="Your skill profile: strengths, gaps, recommended tech fields and free courses." />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header class="site-header" id="app-header"></header>
+<main class="section-sm"><div class="container" id="root"></div></main>
+<footer class="site-footer" id="app-footer"></footer>
+<script src="js/app.js"></script>
+<script src="js/courses.js"></script>
+<script src="js/careers.js"></script>
+<script src="js/engine.js"></script>
+<script>
+renderShell("results.html");
+const r = loadResult();
+const root = document.getElementById("root");
+if (!r) {
+  root.innerHTML = `<div class="empty-state"><h2>${t("no_results")}</h2>
+    <p class="muted">${t("no_results_d")}</p>
+    <a class="btn btn-primary btn-lg" href="assessment.html">${t("cta_start")}</a></div>`;
+} else {
+  const meter = (s) => `<div class="skill-row"><div class="label"><span>${s.skill}</span><span>${s.score}%</span></div>
+    <div class="meter${s.score < 65 ? " low" : ""}"><i style="width:${s.score}%"></i></div></div>`;
+  const courses = recommendCourses(r, 6);
+  root.innerHTML = `
+  <h1 style="font-size:2rem">${t("results_title")}</h1>
+  <div class="grid grid-2" style="margin-top:18px">
+    <div class="card center">
+      <div class="score-ring" style="--val:${r.overall}"><div class="inner">
+        <div><b>${r.overall}%</b><small class="muted">${t("overall_score")}</small></div></div></div>
+      <h3 style="margin-top:16px">${t("overall_level")}: ${t("level_" + r.level)}</h3>
+      <div class="tag-row" style="justify-content:center">
+        ${r.categories.map((c) => `<span class="tag">${t(CATEGORY_KEYS[c.category])}: ${c.score}%</span>`).join("")}
+      </div>
+    </div>
+    <div class="card"><h3>${t("feedback")}</h3><p class="muted">${buildFeedback(r)}</p></div>
+  </div>
+
+  <div class="grid grid-2" style="margin-top:20px">
+    <div class="card"><h3>${t("strengths")}</h3>${r.strengths.map(meter).join("")}</div>
+    <div class="card"><h3>${t("improve")}</h3>${r.weaknesses.map(meter).join("")}</div>
+  </div>
+
+  <div class="card" style="margin-top:20px"><h3>${t("skill_profile")}</h3>${r.skills.map(meter).join("")}</div>
+
+  <h2 style="margin-top:34px">${t("rec_fields")}</h2>
+  <div class="grid grid-3" style="margin-top:14px">
+    ${r.fields.slice(0, 3).map((f) => `<div class="card card-hover">
+      <span class="tag">${t("match")}: ${f.match}%</span>
+      <h3>${tx(f.name)}</h3><p class="muted">${tx(f.desc)}</p></div>`).join("")}
+  </div>
+
+  <h2 style="margin-top:34px">${t("rec_courses")}</h2>
+  <p class="muted">${t("free_note")}</p>
+  <div class="grid grid-3" style="margin-top:14px">
+    ${courses.map((c) => `<div class="card card-hover">
+      <span class="tag free">${c.platform} · ${c.level}</span>
+      <h3>${tx(c.title)}</h3>
+      <p class="muted">${tx(c.description)}</p>
+      <p style="font-size:.9rem"><strong>${t("why_rec")}:</strong> ${courseReason(c, r)}</p>
+      <a class="btn btn-ghost btn-block" href="course.html?id=${c.id}">${t("view_details")}</a></div>`).join("")}
+  </div>
+
+  <div class="card" style="margin-top:30px">
+    <h3>${t("next_step")}</h3>
+    <p class="muted">${L() === "ar"
+      ? `ابدأ بكورس «${tx(courses[0].title)}» على ${courses[0].platform}، ثم عد إلى الموقع وخذ اختبار الكورس لقياس تقدمك، ثم اطّلع على الوظائف المناسبة لك.`
+      : `Start with “${tx(courses[0].title)}” on ${courses[0].platform}, then come back and take the course quiz to measure your progress, and explore matching careers.`}</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="course.html?id=${courses[0].id}">${t("view_details")}</a>
+      <a class="btn btn-ghost" href="careers.html">${t("see_careers")}</a>
+      <a class="btn btn-ghost" href="assessment.html">${t("retake")}</a>
+    </div>
+  </div>`;
+}
+</script>
+</body></html>

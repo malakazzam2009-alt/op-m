@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Skills Assessment · SkillPath</title>
+<meta name="description" content="15 randomized questions measuring thinking, work and technical skills." />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header class="site-header" id="app-header"></header>
+<main class="section-sm"><div class="container quiz-shell">
+  <h1 data-i18n="assess_title" style="font-size:1.9rem"></h1>
+  <p class="muted" data-i18n="assess_sub"></p>
+  <div class="card" style="margin-top:20px">
+    <div class="progress"><span id="bar"></span></div>
+    <div class="q-meta"><span id="counter"></span><span id="skill"></span></div>
+    <div class="q-text" id="qtext"></div>
+    <div class="options" id="options"></div>
+    <div class="btn-row">
+      <button class="btn btn-ghost" id="prev"></button>
+      <button class="btn btn-primary" id="next" disabled></button>
+    </div>
+  </div>
+</div></main>
+<footer class="site-footer" id="app-footer"></footer>
+
+<script src="js/app.js"></script>
+<script src="js/questions.js"></script>
+<script src="js/courses.js"></script>
+<script src="js/careers.js"></script>
+<script src="js/engine.js"></script>
+<script>
+renderShell("assessment.html");
+const TOTAL = 15;
+const items = buildAssessment(TOTAL);
+const picked = new Array(TOTAL).fill(null);
+let i = 0;
+
+const el = (id) => document.getElementById(id);
+function render() {
+  const it = items[i];
+  el("bar").style.width = ((i) / TOTAL * 100) + "%";
+  el("counter").textContent = t("question_of").replace("{n}", i + 1).replace("{t}", TOTAL);
+  el("skill").textContent = it.skill + " · " + it.difficulty;
+  el("qtext").textContent = tx(it.question);
+  el("options").innerHTML = it.options.map((o, idx) => `
+    <button type="button" class="option${o.unknown ? " unknown" : ""}${picked[i] === idx ? " selected" : ""}" data-idx="${idx}">
+      <span class="key">${String.fromCharCode(65 + idx)}</span>
+      <span>${o.unknown ? t("dont_know") : tx(o.text)}</span>
+    </button>`).join("");
+  el("options").classList.add("fade-in");
+  setTimeout(() => el("options").classList.remove("fade-in"), 300);
+  [...el("options").children].forEach((b) => b.onclick = () => {
+    picked[i] = +b.dataset.idx; render();
+  });
+  el("prev").textContent = t("prev");
+  el("prev").style.display = i === 0 ? "none" : "";
+  el("next").textContent = i === TOTAL - 1 ? t("finish") : t("next");
+  el("next").disabled = picked[i] === null;
+}
+el("prev").onclick = () => { if (i > 0) { i--; render(); } };
+el("next").onclick = () => {
+  if (picked[i] === null) return;
+  if (i < TOTAL - 1) { i++; render(); return; }
+  const records = items.map((it, k) => ({
+    questionId: it.id, skill: it.skill, category: it.category,
+    weight: it.options[picked[k]].weight, unknown: !!it.options[picked[k]].unknown,
+  }));
+  saveResult(scoreAssessment(records));
+  location.href = "results.html";
+};
+render();
+</script>
+</body></html>

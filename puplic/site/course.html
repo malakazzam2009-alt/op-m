@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Course Details · SkillPath</title>
+<meta name="description" content="Course details, covered skills and why it is recommended for you." />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header class="site-header" id="app-header"></header>
+<main class="section-sm"><div class="container quiz-shell" id="root"></div></main>
+<footer class="site-footer" id="app-footer"></footer>
+<script src="js/app.js"></script>
+<script src="js/courses.js"></script>
+<script src="js/careers.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/quizzes.js"></script>
+<script>
+renderShell("courses.html");
+const c = getCourse(qs("id"));
+const r = loadResult();
+const root = document.getElementById("root");
+if (!c) {
+  root.innerHTML = `<div class="empty-state"><h2>404</h2><a class="btn btn-primary" href="courses.html">${t("back_courses")}</a></div>`;
+} else {
+  const quiz = getQuiz(c.id);
+  root.innerHTML = `
+  <a class="btn btn-ghost" href="courses.html">${t("back_courses")}</a>
+  <div class="card" style="margin-top:18px">
+    <span class="tag free">${c.free ? "Free · مجاني" : ""}</span>
+    <h1 style="font-size:1.8rem">${tx(c.title)}</h1>
+    <div class="tag-row">
+      <span class="tag">${t("platform")}: ${c.platform}</span>
+      <span class="tag">${t("level")}: ${c.level}</span>
+      <span class="tag">${t("duration")}: ${tx(c.duration)}</span>
+      <span class="tag">${tx(c.category)}</span>
+    </div>
+    <p style="margin-top:14px">${tx(c.description)}</p>
+    <h3 style="margin-top:16px">${t("skills_covered")}</h3>
+    <div class="tag-row">${c.skills.map((s) => `<span class="tag">${s}</span>`).join("")}</div>
+    <h3 style="margin-top:16px">${t("why_rec")}</h3>
+    <p class="muted">${courseReason(c, r)}</p>
+    <div class="btn-row">
+      <a class="btn btn-primary btn-lg" href="${c.url}" target="_blank" rel="noopener">${t("start_course")}</a>
+      ${quiz ? `<a class="btn btn-ghost btn-lg" href="quiz.html?id=${c.id}">${t("take_quiz")}</a>`
+             : `<span class="muted" style="align-self:center">${t("no_quiz")}</span>`}
+    </div>
+  </div>`;
+}
+</script>
+</body></html>
